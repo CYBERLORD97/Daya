@@ -4,247 +4,331 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Daya Coins | Buy and sell crypto in Nigeria with naira</title>
-<meta name="description" content="Buy crypto, stablecoins and viral tokens straight from your bank. No P2P, no network fee, no withdrawal fee." />
+<meta name="description" content="Skip the P2P. Buy crypto, stablecoins and viral tokens straight from your bank. No network fee, no withdrawal fee." />
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script>
 tailwind.config = {
   theme: {
     extend: {
       colors: {
         navy: '#19447E',
-        ink: '#24282C',
-        surface: '#F0F3FB',
-        canvas: '#FBFDFF',
-        mute: '#6B7280',
-        gain: '#1E9E6A',
+        night: '#071426',
+        deep: '#0C2140',
+        ice: '#CFE0F7',
+        sky: '#8FB3E8',
+        mist: '#F0F3FB',
+        mute: '#9FB0C8',
       },
-      fontFamily: { sans: ['"DM Sans"','system-ui','sans-serif'] },
+      fontFamily: {
+        sans: ['"DM Sans"','system-ui','sans-serif'],
+        display: ['"Space Grotesk"','"DM Sans"','sans-serif'],
+      }
     }
   }
 }
 </script>
 <style>
-  body{ font-family:'DM Sans',system-ui,sans-serif; background:#FBFDFF; color:#24282C; }
-  .btn-navy{ background:#19447E; color:#fff; transition:.2s; }
-  .btn-navy:hover{ background:#123461; transform:translateY(-1px); box-shadow:0 10px 24px rgba(25,68,126,.25); }
-  .btn-line{ border:1px solid #19447E; color:#19447E; transition:.2s; }
-  .btn-line:hover{ background:#19447E; color:#fff; }
-  .card{ background:#fff; border:1px solid #E4E9F2; transition:.3s; }
-  .card:hover{ transform:translateY(-4px); box-shadow:0 18px 40px rgba(25,68,126,.10); }
-  .faq-body{ max-height:0; overflow:hidden; transition:max-height .35s ease; }
-  .faq.open .faq-body{ max-height:420px; }
+  *{ -webkit-font-smoothing: antialiased; }
+  html{ scroll-behavior:smooth; }
+  body{ background:#071426; color:#F0F3FB; font-family:'DM Sans',system-ui,sans-serif; overflow-x:hidden; }
+  .display{ font-family:'Space Grotesk','DM Sans',sans-serif; }
+  .glass{ background:rgba(240,243,251,.06); border:1px solid rgba(240,243,251,.10); backdrop-filter:blur(14px); }
+  .glass-strong{ background:rgba(7,20,38,.72); border:1px solid rgba(240,243,251,.10); backdrop-filter:blur(18px); }
+  .btn-primary{ background:#F0F3FB; color:#19447E; transition:.25s; }
+  .btn-primary:hover{ background:#CFE0F7; transform:translateY(-1px); box-shadow:0 12px 32px rgba(143,179,232,.28); }
+  .btn-navy{ background:#19447E; color:#F0F3FB; transition:.25s; }
+  .btn-navy:hover{ background:#225BA6; transform:translateY(-1px); box-shadow:0 12px 32px rgba(25,68,126,.55); }
+  .btn-ghost{ border:1px solid rgba(240,243,251,.18); transition:.25s; }
+  .btn-ghost:hover{ border-color:rgba(143,179,232,.6); background:rgba(143,179,232,.08); }
+  .card-hover{ transition:.35s cubic-bezier(.2,.8,.2,1); }
+  .card-hover:hover{ transform:translateY(-6px); border-color:rgba(143,179,232,.4); box-shadow:0 24px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(143,179,232,.15); }
+  .glow{ position:absolute; border-radius:9999px; filter:blur(90px); pointer-events:none; }
+  .grid-bg{
+    background-image: linear-gradient(rgba(240,243,251,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(240,243,251,.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 55%, transparent 100%);
+  }
+  .marquee{ display:flex; gap:3rem; animation:scroll 22s linear infinite; width:max-content; }
+  @keyframes scroll{ to{ transform:translateX(-50%);} }
+  .float{ animation: float 6s ease-in-out infinite; }
+  .float2{ animation: float 7s ease-in-out infinite reverse; }
+  @keyframes float{ 0%,100%{ transform:translateY(0)} 50%{ transform:translateY(-10px)} }
+  .reveal{ opacity:0; transform:translateY(22px); transition:.8s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in{ opacity:1; transform:none; }
+  .faq-body{ max-height:0; overflow:hidden; transition:max-height .4s ease; }
+  .faq.open .faq-body{ max-height:360px; }
   .faq.open .faq-icon{ transform:rotate(45deg); }
   .faq-icon{ transition:.3s; }
-  .reveal{ opacity:0; transform:translateY(18px); transition:.7s cubic-bezier(.2,.8,.2,1); }
-  .reveal.in{ opacity:1; transform:none; }
+  /* phone mockup */
+  .phone{ position:relative; width:300px; height:620px; border-radius:50px; padding:12px; background:linear-gradient(145deg,#2a3b55,#0b1728); box-shadow: 0 40px 90px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.08); }
+  .phone::before{ content:""; position:absolute; top:26px; left:50%; transform:translateX(-50%); width:96px; height:26px; border-radius:20px; background:#000; z-index:3; }
+  .phone-screen{ width:100%; height:100%; border-radius:40px; overflow:hidden; background:#FBFDFF; }
+  .phone-screen img{ width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
+  ::selection{ background:#8FB3E8; color:#071426; }
+  input:focus{ outline:none; }
 </style>
 </head>
 <body>
 
 <!-- NAV -->
-<header id="nav" class="sticky top-0 z-50 bg-canvas/90 backdrop-blur border-b border-surface">
-  <div class="max-w-6xl mx-auto px-5 lg:px-8 h-[68px] flex items-center justify-between">
-    <a href="#" class="flex items-center gap-2.5">
-      <span class="w-9 h-9 rounded-xl bg-navy text-white flex items-center justify-center font-bold text-lg">d</span>
-      <span class="font-bold text-xl text-navy tracking-tight">daya</span>
-      <span class="hidden sm:inline text-xs font-semibold text-navy bg-surface rounded-full px-2.5 py-1 ml-1">Coins</span>
-    </a>
-    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ink/80">
-      <a href="#assets" class="hover:text-navy">What you can buy</a>
-      <a href="#why" class="hover:text-navy">Why Coins</a>
-      <a href="#setup" class="hover:text-navy">Set up</a>
-      <a href="#faq" class="hover:text-navy">FAQ</a>
-    </nav>
-    <a href="#get" class="btn-navy hidden sm:inline-block text-sm font-semibold rounded-full px-5 py-2.5">Get the app</a>
-    <button id="menuBtn" class="md:hidden w-10 h-10 rounded-full bg-surface flex items-center justify-center" aria-label="Menu">☰</button>
+<header id="nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="flex items-center justify-between h-[72px]">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-navy flex items-center justify-center display font-bold text-paper text-lg">d</span>
+        <span class="display font-bold tracking-tight text-lg">daya</span>
+        <span class="hidden sm:inline text-[10px] tracking-widest text-mute border border-white/15 rounded-full px-2 py-0.5 ml-1">COINS</span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-8 text-sm text-mist/80">
+        <a href="#features" class="hover:text-mist transition">Features</a>
+        <a href="#assets" class="hover:text-mist transition">What you can buy</a>
+        <a href="#setup" class="hover:text-mist transition">Set up</a>
+        <a href="#faq" class="hover:text-mist transition">FAQ</a>
+      </nav>
+      <div class="hidden lg:flex items-center gap-3">
+        <a href="#get" class="text-sm text-mist/80 hover:text-mist px-3 py-2">Sign in</a>
+        <a href="#get" class="btn-primary text-sm font-semibold rounded-full px-5 py-2.5">Get the app →</a>
+      </div>
+      <button id="menuBtn" class="lg:hidden w-10 h-10 rounded-full glass flex items-center justify-center text-xl" aria-label="Menu">☰</button>
+    </div>
   </div>
-  <div id="mobileMenu" class="hidden md:hidden border-t border-surface px-5 py-4 space-y-3 text-sm font-medium">
-    <a href="#assets" class="block">What you can buy</a>
-    <a href="#why" class="block">Why Coins</a>
-    <a href="#setup" class="block">Set up</a>
-    <a href="#faq" class="block">FAQ</a>
-    <a href="#get" class="btn-navy block text-center rounded-full py-3">Get the app</a>
+  <div id="mobileMenu" class="hidden lg:hidden mx-4 mb-4 glass-strong rounded-2xl p-5 space-y-3 text-sm">
+    <a href="#features" class="block py-2">Features</a>
+    <a href="#assets" class="block py-2">What you can buy</a>
+    <a href="#setup" class="block py-2">Set up</a>
+    <a href="#faq" class="block py-2">FAQ</a>
+    <a href="#get" class="btn-primary block text-center font-semibold rounded-full py-3 mt-2">Get the app</a>
   </div>
 </header>
 
 <!-- HERO -->
-<section class="max-w-6xl mx-auto px-5 lg:px-8 pt-14 lg:pt-20 pb-16 grid lg:grid-cols-2 gap-12 items-center">
-  <div class="reveal in">
-    <p class="text-sm font-semibold text-navy">Daya Coins</p>
-    <h1 class="text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight mt-3">
-      Skip the P2P.<br/>
-      <span class="text-navy">Buy crypto straight from your bank.</span>
-    </h1>
-    <p class="text-mute text-lg leading-relaxed mt-6 max-w-lg">
-      Buy crypto, stablecoins, and viral tokens. From your bank account to any token, in seconds.
-    </p>
-    <div id="get" class="flex flex-wrap items-center gap-3 mt-8">
-      <a href="https://apps.apple.com/us/app/coins-by-daya/id6769730484" class="inline-flex items-center gap-2 bg-ink text-white rounded-xl px-5 py-3 text-sm font-semibold hover:opacity-90">
-        <span class="text-lg"></span> Download on the App Store
-      </a>
-      <a href="https://play.google.com/store/apps/details?id=co.daya.coins" class="inline-flex items-center gap-2 bg-ink text-white rounded-xl px-5 py-3 text-sm font-semibold hover:opacity-90">
-        ▶ Get it on Google Play
-      </a>
-    </div>
-    <p class="text-xs text-mute mt-5">Sign up with your email and a passkey. Verification takes a few minutes.</p>
-  </div>
+<section class="relative pt-[120px] lg:pt-[140px] pb-16 lg:pb-24 overflow-hidden">
+  <div class="absolute inset-0 grid-bg"></div>
+  <div class="glow w-[620px] h-[620px] bg-navy/80 -top-40 -left-40"></div>
+  <div class="glow w-[520px] h-[520px] bg-sky/30 top-20 right-[-120px]"></div>
+  <div class="glow w-[360px] h-[360px] bg-ice/15 bottom-[-80px] left-1/3"></div>
 
-  <div class="reveal in relative">
-    <div class="absolute -inset-6 bg-surface rounded-[40px] -z-10"></div>
-    <img src="assets/daya-coins-trade.webp" alt="The trade screen in Daya Coins, with an amount in dollars entered to buy Bitcoin" class="mx-auto w-full max-w-[340px] rounded-[32px] shadow-xl border border-white" />
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <!-- Copy -->
+      <div class="lg:col-span-6 reveal in">
+        <div class="inline-flex items-center gap-2 glass rounded-full pl-1.5 pr-3 py-1.5 text-xs">
+          <span class="bg-navy text-paper font-bold rounded-full px-2.5 py-1 text-[11px]">NEW</span>
+          <span class="text-mist/80">Buy crypto in Nigeria with naira, no P2P</span>
+          <span class="text-sky">→</span>
+        </div>
+
+        <h1 class="display font-bold leading-[0.95] tracking-tight mt-6 text-[44px] sm:text-[64px] lg:text-[76px]">
+          Skip the P2P.<br/>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-ice via-sky to-navy">Buy crypto straight from your bank.</span>
+        </h1>
+        <p class="text-mute text-base lg:text-lg leading-relaxed mt-6 max-w-xl">
+          Buy crypto, stablecoins, and viral tokens. From your bank account to any token, in seconds.
+        </p>
+
+        <div id="get" class="flex flex-wrap items-center gap-3 mt-8">
+          <a href="https://apps.apple.com/us/app/coins-by-daya/id6769730484" class="btn-primary font-semibold rounded-full px-7 py-3.5 text-sm inline-flex items-center gap-2">Download on the App Store <span>→</span></a>
+          <a href="https://play.google.com/store/apps/details?id=co.daya.coins" class="btn-ghost rounded-full px-7 py-3.5 text-sm inline-flex items-center gap-2">Get it on Google Play</a>
+        </div>
+
+        <div class="flex flex-wrap gap-x-6 gap-y-2 mt-8 text-xs text-mute">
+          <span>✓ No P2P</span><span>✓ No network fee</span><span>✓ No withdrawal fee</span>
+        </div>
+      </div>
+
+      <!-- Phone mockup -->
+      <div class="lg:col-span-6 relative reveal in flex justify-center">
+        <div class="relative">
+          <div class="phone float">
+            <div class="phone-screen">
+              <img src="assets/daya-coins-trade.webp" alt="The trade screen in Daya Coins, with an amount in dollars entered to buy Bitcoin" />
+            </div>
+          </div>
+
+          <!-- floating cards -->
+          <div class="float2 absolute -left-4 sm:-left-16 top-28 z-20 glass-strong rounded-2xl p-4 w-[190px] shadow-xl hidden sm:block">
+            <div class="text-[11px] text-mute">Dedicated account</div>
+            <div class="font-bold text-sm mt-1">Your naira, your wallet</div>
+            <div class="text-[11px] text-sky mt-2">Transfer from any Nigerian bank</div>
+          </div>
+          <div class="float absolute -right-3 sm:-right-12 bottom-28 z-20 glass-strong rounded-2xl p-4 w-[200px] shadow-xl hidden sm:block">
+            <div class="flex items-center gap-2"><span class="w-8 h-8 rounded-full bg-navy flex items-center justify-center text-paper text-sm">↗</span><div><div class="text-xs font-bold">Buy with naira</div><div class="text-[11px] text-mute">Settles in seconds</div></div></div>
+            <div class="text-[11px] text-mute mt-2">No minimum amount</div>
+          </div>
+          <div class="absolute -bottom-5 left-6 z-20 bg-mist text-night rounded-2xl px-4 py-3 flex items-center gap-3 shadow-xl">
+            <span class="w-9 h-9 rounded-full bg-navy text-paper flex items-center justify-center">🛡️</span>
+            <div class="leading-tight"><div class="text-xs font-bold">BVN-verified accounts</div><div class="text-[11px] text-night/60">Passkey sign-in</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- trust row -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-16 reveal">
+      <div class="glass rounded-2xl p-5 text-center"><div class="display text-2xl lg:text-3xl font-bold">No P2P</div><div class="text-xs text-mute mt-1">Buy directly from your account</div></div>
+      <div class="glass rounded-2xl p-5 text-center"><div class="display text-2xl lg:text-3xl font-bold">₦0</div><div class="text-xs text-mute mt-1">Network fee on your side</div></div>
+      <div class="glass rounded-2xl p-5 text-center"><div class="display text-2xl lg:text-3xl font-bold">No min</div><div class="text-xs text-mute mt-1">Start with any amount</div></div>
+      <div class="glass rounded-2xl p-5 text-center"><div class="display text-2xl lg:text-3xl font-bold">Seconds</div><div class="text-xs text-mute mt-1">Buys settle fast</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<section class="border-y border-white/10 py-6 overflow-hidden">
+  <div class="marquee text-mute display font-semibold tracking-widest text-sm">
+    <span>NO P2P ✦</span><span>NO NETWORK FEE ✦</span><span>NO WITHDRAWAL FEE ✦</span><span>BITCOIN ✦</span><span>ETHEREUM ✦</span><span>SOLANA ✦</span><span>USDT ✦</span><span>USDC ✦</span>
+    <span>NO P2P ✦</span><span>NO NETWORK FEE ✦</span><span>NO WITHDRAWAL FEE ✦</span><span>BITCOIN ✦</span><span>ETHEREUM ✦</span><span>SOLANA ✦</span><span>USDT ✦</span><span>USDC ✦</span>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="relative py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="max-w-2xl reveal">
+      <span class="text-sky text-xs font-bold tracking-[0.2em]">WHY DAYA COINS</span>
+      <h2 class="display text-4xl lg:text-5xl font-bold leading-tight mt-3">Buy crypto the simple way.</h2>
+      <p class="text-mute mt-4">Transfer naira to your own Daya account and buy directly. No ads to post, no merchants to wait for.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">
+      <div class="glass card-hover rounded-3xl p-6 reveal">
+        <span class="w-12 h-12 rounded-2xl bg-navy text-paper flex items-center justify-center text-xl">◈</span>
+        <h3 class="font-bold text-lg mt-5">No P2P</h3>
+        <p class="text-sm text-mute leading-relaxed mt-2">Transfer naira to your own Daya account and buy directly. No ads to post or merchants to wait for.</p>
+      </div>
+      <div class="glass card-hover rounded-3xl p-6 reveal">
+        <span class="w-12 h-12 rounded-2xl bg-ice text-night flex items-center justify-center text-xl">◎</span>
+        <h3 class="font-bold text-lg mt-5">No network or withdrawal fee</h3>
+        <p class="text-sm text-mute leading-relaxed mt-2">Buy crypto or send to an external wallet and we do not charge you for it.</p>
+      </div>
+      <div class="glass card-hover rounded-3xl p-6 reveal">
+        <span class="w-12 h-12 rounded-2xl bg-sky text-night flex items-center justify-center text-xl">↗</span>
+        <h3 class="font-bold text-lg mt-5">Easy for beginners</h3>
+        <p class="text-sm text-mute leading-relaxed mt-2">Simple to use, from your first buy to your thousandth. See where you stand without decoding a chart.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- ASSETS -->
-<section id="assets" class="bg-surface py-20">
-  <div class="max-w-6xl mx-auto px-5 lg:px-8">
-    <div class="max-w-2xl reveal">
-      <h2 class="text-3xl lg:text-4xl font-bold">What you can buy and sell</h2>
+<section id="assets" class="py-20 lg:py-28 bg-gradient-to-b from-transparent via-navy/25 to-transparent border-y border-white/10">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-sky text-xs font-bold tracking-[0.2em]">WHAT YOU CAN BUY AND SELL</span>
+      <h2 class="display text-4xl lg:text-5xl font-bold mt-3">Majors, memecoins and stablecoins.</h2>
+      <p class="text-mute mt-4">Everything you can buy, from your naira balance.</p>
     </div>
-    <div class="grid md:grid-cols-3 gap-6 mt-10">
-      <div class="card rounded-2xl p-7 reveal">
-        <p class="text-xs font-bold text-navy tracking-widest">01</p>
-        <h3 class="text-xl font-bold mt-3">Popular crypto</h3>
-        <p class="text-mute mt-2 leading-relaxed">Bitcoin, Ethereum, Solana and the other majors, bought and sold straight from your naira balance.</p>
-      </div>
-      <div class="card rounded-2xl p-7 reveal">
-        <p class="text-xs font-bold text-navy tracking-widest">02</p>
-        <h3 class="text-xl font-bold mt-3">Viral tokens</h3>
-        <p class="text-mute mt-2 leading-relaxed">Memecoins and whatever is trending this week, available to buy and sell.</p>
-      </div>
-      <div class="card rounded-2xl p-7 reveal">
-        <p class="text-xs font-bold text-navy tracking-widest">03</p>
-        <h3 class="text-xl font-bold mt-3">Stablecoins</h3>
-        <p class="text-mute mt-2 leading-relaxed">Buy USDT &amp; USDC with naira and hold them or sell.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- WHY -->
-<section id="why" class="py-20">
-  <div class="max-w-6xl mx-auto px-5 lg:px-8">
-    <h2 class="text-3xl lg:text-4xl font-bold reveal">Why people move to Daya Coins</h2>
-    <div class="grid md:grid-cols-3 gap-6 mt-10">
-      <div class="card rounded-2xl p-7 reveal">
-        <p class="text-xs font-bold text-navy tracking-widest">01</p>
-        <h3 class="text-xl font-bold mt-3">No P2P</h3>
-        <p class="text-mute mt-2 leading-relaxed">Transfer naira to your own Daya account and buy directly. No ads to post or merchants to wait for.</p>
+    <div class="grid md:grid-cols-3 gap-6 mt-12">
+      <div class="card-hover rounded-[28px] p-6 bg-gradient-to-br from-[#0C2140] to-navy border border-white/10 reveal">
+        <p class="text-xs font-bold text-sky tracking-widest">01</p>
+        <h3 class="display text-2xl font-bold mt-6">Popular crypto</h3>
+        <p class="text-sm text-mute mt-2 leading-relaxed">Bitcoin, Ethereum, Solana and the other majors, bought and sold straight from your naira balance.</p>
       </div>
-      <div class="card rounded-2xl p-7 reveal">
-        <p class="text-xs font-bold text-navy tracking-widest">02</p>
-        <h3 class="text-xl font-bold mt-3">No network fee, no withdrawal fee</h3>
-        <p class="text-mute mt-2 leading-relaxed">Buy crypto or send to an external wallet and we do not charge you for it.</p>
+      <div class="card-hover rounded-[28px] p-6 bg-gradient-to-br from-navy to-sky text-night reveal md:-translate-y-4 shadow-2xl">
+        <p class="text-xs font-bold text-night/70 tracking-widest">02</p>
+        <h3 class="display text-2xl font-bold mt-6">Viral tokens</h3>
+        <p class="text-sm text-night/80 mt-2 leading-relaxed">Memecoins and whatever is trending this week, available to buy and sell.</p>
       </div>
-      <div class="card rounded-2xl p-7 reveal">
-        <p class="text-xs font-bold text-navy tracking-widest">03</p>
-        <h3 class="text-xl font-bold mt-3">Easy for beginners</h3>
-        <p class="text-mute mt-2 leading-relaxed">Simple to use, from your first buy to your thousandth. See where you stand without decoding a chart.</p>
+      <div class="card-hover rounded-[28px] p-6 bg-gradient-to-br from-[#0C2140] to-night border border-white/15 reveal">
+        <p class="text-xs font-bold text-sky tracking-widest">03</p>
+        <h3 class="display text-2xl font-bold mt-6">Stablecoins</h3>
+        <p class="text-sm text-mute mt-2 leading-relaxed">Buy USDT &amp; USDC with naira and hold them or sell.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- SETUP -->
-<section id="setup" class="bg-navy text-white py-20">
-  <div class="max-w-6xl mx-auto px-5 lg:px-8">
-    <h2 class="text-3xl lg:text-4xl font-bold reveal">How to get set up</h2>
-    <div class="grid md:grid-cols-3 gap-6 mt-10">
-      <div class="bg-white/10 rounded-2xl p-7 reveal">
-        <p class="text-4xl font-bold text-white/40">01</p>
-        <h3 class="text-xl font-bold mt-4">Download and verify</h3>
-        <p class="text-white/80 mt-2 leading-relaxed">Sign up with your email and a passkey, then verify your identity with your BVN and a selfie.</p>
+<section id="setup" class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-10 items-center">
+      <div class="reveal">
+        <span class="text-sky text-xs font-bold tracking-[0.2em]">HOW TO GET SET UP</span>
+        <h2 class="display text-3xl lg:text-4xl font-bold mt-3 leading-tight">From download to your first buy.</h2>
+        <ol class="mt-8 space-y-6">
+          <li class="flex gap-4"><span class="display text-3xl font-bold text-sky/50 w-12 shrink-0">01</span><div><div class="font-bold">Download and verify</div><p class="text-sm text-mute mt-1 leading-relaxed">Sign up with your email and a passkey, then verify your identity with your BVN and a selfie.</p></div></li>
+          <li class="flex gap-4"><span class="display text-3xl font-bold text-sky/50 w-12 shrink-0">02</span><div><div class="font-bold">Fund your account</div><p class="text-sm text-mute mt-1 leading-relaxed">You get a dedicated naira account. Transfer to it from any Nigerian bank, or deposit crypto straight into your wallet.</p></div></li>
+          <li class="flex gap-4"><span class="display text-3xl font-bold text-sky/50 w-12 shrink-0">03</span><div><div class="font-bold">Buy coins</div><p class="text-sm text-mute mt-1 leading-relaxed">Pick an asset, enter how much you want to spend, and confirm. There is no minimum, and it settles in seconds.</p></div></li>
+        </ol>
+        <div class="flex flex-wrap gap-3 mt-10">
+          <a href="https://apps.apple.com/us/app/coins-by-daya/id6769730484" class="btn-primary font-semibold rounded-full px-6 py-3 text-sm">Download on the App Store</a>
+          <a href="https://play.google.com/store/apps/details?id=co.daya.coins" class="btn-ghost rounded-full px-6 py-3 text-sm">Get it on Google Play</a>
+        </div>
       </div>
-      <div class="bg-white/10 rounded-2xl p-7 reveal">
-        <p class="text-4xl font-bold text-white/40">02</p>
-        <h3 class="text-xl font-bold mt-4">Fund your account</h3>
-        <p class="text-white/80 mt-2 leading-relaxed">You get a dedicated naira account. Transfer to it from any Nigerian bank, or deposit crypto straight into your wallet.</p>
-      </div>
-      <div class="bg-white/10 rounded-2xl p-7 reveal">
-        <p class="text-4xl font-bold text-white/40">03</p>
-        <h3 class="text-xl font-bold mt-4">Buy coins</h3>
-        <p class="text-white/80 mt-2 leading-relaxed">Pick an asset, enter how much you want to spend, and confirm. There is no minimum, and it settles in seconds.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq" class="py-20">
-  <div class="max-w-3xl mx-auto px-5">
-    <h2 class="text-3xl lg:text-4xl font-bold text-center reveal">Frequently asked questions</h2>
-    <div class="mt-10 space-y-3">
-      <div class="faq card rounded-2xl reveal">
-        <button class="faq-btn w-full flex justify-between items-center px-6 py-5 text-left font-semibold">How do I buy Bitcoin in Nigeria with naira? <span class="faq-icon text-navy text-2xl leading-none">+</span></button>
-        <div class="faq-body px-6"><p class="text-mute pb-5 leading-relaxed">Download Daya Coins, verify with your BVN and a selfie, transfer naira to your dedicated Daya account, then pick Bitcoin and enter an amount.</p></div>
-      </div>
-      <div class="faq card rounded-2xl reveal">
-        <button class="faq-btn w-full flex justify-between items-center px-6 py-5 text-left font-semibold">Do I have to use P2P? <span class="faq-icon text-navy text-2xl leading-none">+</span></button>
-        <div class="faq-body px-6"><p class="text-mute pb-5 leading-relaxed">No, Daya does not have a P2P option. You transfer to your own naira account and buy directly.</p></div>
-      </div>
-      <div class="faq card rounded-2xl reveal">
-        <button class="faq-btn w-full flex justify-between items-center px-6 py-5 text-left font-semibold">Can I send crypto to another wallet? <span class="faq-icon text-navy text-2xl leading-none">+</span></button>
-        <div class="faq-body px-6"><p class="text-mute pb-5 leading-relaxed">Yes, on supported networks. We do not charge a withdrawal fee or a network fee.</p></div>
-      </div>
-      <div class="faq card rounded-2xl reveal">
-        <button class="faq-btn w-full flex justify-between items-center px-6 py-5 text-left font-semibold">Can I deposit crypto rather than naira? <span class="faq-icon text-navy text-2xl leading-none">+</span></button>
-        <div class="faq-body px-6"><p class="text-mute pb-5 leading-relaxed">Yes, you can deposit supported crypto into your Daya wallet(s).</p></div>
-      </div>
-      <div class="faq card rounded-2xl reveal">
-        <button class="faq-btn w-full flex justify-between items-center px-6 py-5 text-left font-semibold">How do I get my money back into naira? <span class="faq-icon text-navy text-2xl leading-none">+</span></button>
-        <div class="faq-body px-6"><p class="text-mute pb-5 leading-relaxed">Sell in the app, then withdraw to your Nigerian bank account.</p></div>
-      </div>
-      <div class="faq card rounded-2xl reveal">
-        <button class="faq-btn w-full flex justify-between items-center px-6 py-5 text-left font-semibold">What do you charge? <span class="faq-icon text-navy text-2xl leading-none">+</span></button>
-        <div class="faq-body px-6"><p class="text-mute pb-5 leading-relaxed">Nothing directly. There is no buy fee, no sell fee, no withdrawal fee and no network fee on your side. We make our money on the spread built into the rate you see.</p></div>
-      </div>
-      <div class="faq card rounded-2xl reveal">
-        <button class="faq-btn w-full flex justify-between items-center px-6 py-5 text-left font-semibold">Is Daya Coins an exchange? <span class="faq-icon text-navy text-2xl leading-none">+</span></button>
-        <div class="faq-body px-6"><p class="text-mute pb-5 leading-relaxed">No. It is a wallet with buying and selling built in. If you want an orderbook and limit orders, use Daya Pro.</p></div>
-      </div>
-      <div class="faq card rounded-2xl reveal">
-        <button class="faq-btn w-full flex justify-between items-center px-6 py-5 text-left font-semibold">Is crypto legal in Nigeria? <span class="faq-icon text-navy text-2xl leading-none">+</span></button>
-        <div class="faq-body px-6">
-          <p class="text-mute pb-3 leading-relaxed">Yes. Buying, holding and selling crypto is legal for individuals in Nigeria.</p>
-          <p class="text-mute pb-3 leading-relaxed">The Central Bank lifted its restriction on banks serving crypto businesses in December 2023, and the Investments and Securities Act 2025 brought digital assets under the Securities and Exchange Commission.</p>
-          <p class="text-mute pb-5 leading-relaxed">Crypto is not legal tender, so nobody is obliged to accept it as payment, and any gains you make are taxable.</p>
+      <div class="glass rounded-[28px] p-7 reveal">
+        <div class="flex justify-between items-center"><span class="font-semibold">Why people move to Coins</span><span class="text-xs bg-navy text-paper font-bold rounded-full px-3 py-1">Live</span></div>
+        <div class="mt-6 space-y-4 text-sm">
+          <div class="flex gap-3"><span class="w-6 h-6 shrink-0 rounded-full bg-sky text-night flex items-center justify-center text-xs font-bold">✓</span><span><b>Real-time spending insights</b> — see the flow of your money at a glance.</span></div>
+          <div class="flex gap-3"><span class="w-6 h-6 shrink-0 rounded-full bg-sky text-night flex items-center justify-center text-xs font-bold">✓</span><span><b>Dedicated naira account</b> — transfer in from any Nigerian bank.</span></div>
+          <div class="flex gap-3"><span class="w-6 h-6 shrink-0 rounded-full bg-sky text-night flex items-center justify-center text-xs font-bold">✓</span><span><b>Send to any wallet</b> — on supported networks, with no withdrawal fee.</span></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- FAQ -->
+<section id="faq" class="py-20 border-t border-white/10">
+  <div class="max-w-3xl mx-auto px-5">
+    <h2 class="display text-3xl lg:text-4xl font-bold text-center reveal">Frequently asked questions</h2>
+    <div class="mt-10 space-y-3">
+      <div class="faq glass rounded-2xl reveal"><button class="faq-btn w-full flex justify-between items-center px-6 py-5 text-left font-semibold text-sm">How do I buy Bitcoin in Nigeria with naira? <span class="faq-icon text-sky text-xl">+</span></button><div class="faq-body px-6"><p class="text-sm text-mute pb-5 leading-relaxed">Download Daya Coins, verify with your BVN and a selfie, transfer naira to your dedicated Daya account, then pick Bitcoin and enter an amount.</p></div></div>
+      <div class="faq glass rounded-2xl reveal"><button class="faq-btn w-full flex justify-between items-center px-6 py-5 text-left font-semibold text-sm">Do I have to use P2P? <span class="faq-icon text-sky text-xl">+</span></button><div class="faq-body px-6"><p class="text-sm text-mute pb-5 leading-relaxed">No, Daya does not have a P2P option. You transfer to your own naira account and buy directly.</p></div></div>
+      <div class="faq glass rounded-2xl reveal"><button class="faq-btn w-full flex justify-between items-center px-6 py-5 text-left font-semibold text-sm">Can I send crypto to another wallet? <span class="faq-icon text-sky text-xl">+</span></button><div class="faq-body px-6"><p class="text-sm text-mute pb-5 leading-relaxed">Yes, on supported networks. We do not charge a withdrawal fee or a network fee.</p></div></div>
+      <div class="faq glass rounded-2xl reveal"><button class="faq-btn w-full flex justify-between items-center px-6 py-5 text-left font-semibold text-sm">Can I deposit crypto rather than naira? <span class="faq-icon text-sky text-xl">+</span></button><div class="faq-body px-6"><p class="text-sm text-mute pb-5 leading-relaxed">Yes, you can deposit supported crypto into your Daya wallet(s).</p></div></div>
+      <div class="faq glass rounded-2xl reveal"><button class="faq-btn w-full flex justify-between items-center px-6 py-5 text-left font-semibold text-sm">How do I get my money back into naira? <span class="faq-icon text-sky text-xl">+</span></button><div class="faq-body px-6"><p class="text-sm text-mute pb-5 leading-relaxed">Sell in the app, then withdraw to your Nigerian bank account.</p></div></div>
+      <div class="faq glass rounded-2xl reveal"><button class="faq-btn w-full flex justify-between items-center px-6 py-5 text-left font-semibold text-sm">What do you charge? <span class="faq-icon text-sky text-xl">+</span></button><div class="faq-body px-6"><p class="text-sm text-mute pb-5 leading-relaxed">Nothing directly. There is no buy fee, no sell fee, no withdrawal fee and no network fee on your side. We make our money on the spread built into the rate you see.</p></div></div>
+      <div class="faq glass rounded-2xl reveal"><button class="faq-btn w-full flex justify-between items-center px-6 py-5 text-left font-semibold text-sm">Is Daya Coins an exchange? <span class="faq-icon text-sky text-xl">+</span></button><div class="faq-body px-6"><p class="text-sm text-mute pb-5 leading-relaxed">No. It is a wallet with buying and selling built in. If you want an orderbook and limit orders, use Daya Pro.</p></div></div>
+      <div class="faq glass rounded-2xl reveal"><button class="faq-btn w-full flex justify-between items-center px-6 py-5 text-left font-semibold text-sm">Is crypto legal in Nigeria? <span class="faq-icon text-sky text-xl">+</span></button><div class="faq-body px-6"><p class="text-sm text-mute pb-3 leading-relaxed">Yes. Buying, holding and selling crypto is legal for individuals in Nigeria.</p><p class="text-sm text-mute pb-3 leading-relaxed">The Central Bank lifted its restriction on banks serving crypto businesses in December 2023, and the Investments and Securities Act 2025 brought digital assets under the Securities and Exchange Commission.</p><p class="text-sm text-mute pb-5 leading-relaxed">Crypto is not legal tender, so nobody is obliged to accept it as payment, and any gains you make are taxable.</p></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- CTA -->
-<section class="pb-20">
-  <div class="max-w-6xl mx-auto px-5 lg:px-8">
-    <div class="bg-navy text-white rounded-[32px] p-10 lg:p-14 text-center reveal">
-      <h2 class="text-3xl lg:text-5xl font-bold">Transfer naira. Own crypto.</h2>
-      <div class="flex flex-wrap justify-center gap-3 mt-8">
-        <a href="https://apps.apple.com/us/app/coins-by-daya/id6769730484" class="bg-white text-navy rounded-xl px-5 py-3 text-sm font-semibold">Download on the App Store</a>
-        <a href="https://play.google.com/store/apps/details?id=co.daya.coins" class="bg-white text-navy rounded-xl px-5 py-3 text-sm font-semibold">Get it on Google Play</a>
+<section class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-deep via-navy to-sky p-8 lg:p-14 text-center reveal">
+      <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-white/15 blur-3xl"></div>
+      <div class="relative">
+        <h2 class="display text-4xl lg:text-5xl font-bold leading-tight">Transfer naira. Own crypto.</h2>
+        <p class="text-paper/80 mt-4 max-w-lg mx-auto">No P2P, no network fee, no withdrawal fee. Get the app and buy in seconds.</p>
+        <div class="flex flex-wrap justify-center gap-3 mt-8">
+          <a href="https://apps.apple.com/us/app/coins-by-daya/id6769730484" class="bg-night text-paper rounded-full px-6 py-3 text-sm font-semibold">Download on the App Store</a>
+          <a href="https://play.google.com/store/apps/details?id=co.daya.coins" class="bg-night text-paper rounded-full px-6 py-3 text-sm font-semibold">Get it on Google Play</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- DISCLAIMER + FOOTER -->
-<footer class="border-t border-surface">
-  <div class="max-w-6xl mx-auto px-5 lg:px-8 py-10 text-xs leading-relaxed text-mute">
-    <p>Digital assets are volatile and their value can fall as well as rise, so you may get back less than you put in. Newer and trending tokens carry more risk than established ones and can lose most of their value quickly. Daya does not provide investment or financial advice, and digital assets are not legal tender and are not backed by any government.</p>
-    <div class="flex flex-col sm:flex-row justify-between gap-4 mt-8 pt-6 border-t border-surface">
-      <div class="flex items-center gap-2 font-semibold text-navy"><span class="w-6 h-6 rounded-md bg-navy text-white flex items-center justify-center text-sm">d</span> daya Coins</div>
-      <div class="flex gap-6">
-        <a href="https://daya.co/privacy" class="hover:text-navy">Privacy policy</a>
-        <a href="https://daya.co" class="hover:text-navy">daya.co</a>
+<!-- FOOTER -->
+<footer class="border-t border-white/10 py-12">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="flex flex-col md:flex-row justify-between gap-8 text-sm">
+      <div>
+        <div class="flex items-center gap-2"><span class="w-8 h-8 rounded-lg bg-navy flex items-center justify-center display font-bold">d</span><span class="display font-bold">daya <span class="text-mute font-normal">Coins</span></span></div>
+        <p class="text-mute mt-4 max-w-xs leading-relaxed">Buy crypto from your bank. Skip the P2P.</p>
+      </div>
+      <div class="flex gap-10">
+        <div><h4 class="font-semibold mb-4">Product</h4><ul class="space-y-2.5 text-mute"><li><a href="#features" class="hover:text-mist">Features</a></li><li><a href="#assets" class="hover:text-mist">What you can buy</a></li><li><a href="#faq" class="hover:text-mist">FAQ</a></li></ul></div>
+        <div><h4 class="font-semibold mb-4">Legal</h4><ul class="space-y-2.5 text-mute"><li><a href="https://daya.co/privacy" class="hover:text-mist">Privacy policy</a></li><li><a href="https://daya.co" class="hover:text-mist">daya.co</a></li></ul></div>
       </div>
     </div>
+    <p class="text-xs text-mute mt-10 pt-6 border-t border-white/10 leading-relaxed">Digital assets are volatile and their value can fall as well as rise, so you may get back less than you put in. Newer and trending tokens carry more risk than established ones and can lose most of their value quickly. Daya does not provide investment or financial advice, and digital assets are not legal tender and are not backed by any government.</p>
   </div>
 </footer>
 
 <script>
+// nav scroll
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => {
+  if (scrollY > 20) nav.classList.add('glass-strong'); else nav.classList.remove('glass-strong');
+});
+
 // mobile menu
 const menuBtn = document.getElementById('menuBtn');
 const mobileMenu = document.getElementById('mobileMenu');
