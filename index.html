@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DAYA — Smarter Digital Banking</title>
+<meta name="description" content="DAYA is secure, smarter digital banking. Manage money, track expenses, grow savings and access global markets." />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ink: '#050C04',
+        pine: '#1F521C',
+        moss: '#549C4F',
+        sage: '#76B47E',
+        mint: '#A1F79E',
+        lime: '#63E95D',
+        paper: '#F7FDF6',
+        fog: '#A3B0A2',
+      },
+      fontFamily: {
+        sans: ['Inter','system-ui','sans-serif'],
+        display: ['Space Grotesk','Inter','sans-serif'],
+      }
+    }
+  }
+}
+</script>
+<style>
+  *{ -webkit-font-smoothing: antialiased; }
+  html{ scroll-behavior:smooth; }
+  body{ background:#050C04; color:#F7FDF6; font-family:Inter,system-ui,sans-serif; overflow-x:hidden; }
+  .display{ font-family:'Space Grotesk',Inter,sans-serif; }
+  .glass{ background:rgba(247,253,246,.06); border:1px solid rgba(247,253,246,.10); backdrop-filter:blur(14px); }
+  .glass-strong{ background:rgba(5,12,4,.72); border:1px solid rgba(247,253,246,.10); backdrop-filter:blur(18px); }
+  .btn-lime{ background:#63E95D; color:#050C04; transition:.25s; }
+  .btn-lime:hover{ background:#A1F79E; transform:translateY(-1px); box-shadow:0 12px 32px rgba(99,233,93,.28); }
+  .btn-ghost{ border:1px solid rgba(247,253,246,.18); transition:.25s; }
+  .btn-ghost:hover{ border-color:rgba(99,233,93,.6); background:rgba(99,233,93,.08); }
+  .card-hover{ transition:.35s cubic-bezier(.2,.8,.2,1); }
+  .card-hover:hover{ transform:translateY(-6px); border-color:rgba(99,233,93,.35); box-shadow:0 24px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(99,233,93,.12); }
+  .glow{ position:absolute; border-radius:9999px; filter:blur(90px); pointer-events:none; }
+  .grid-bg{
+    background-image: linear-gradient(rgba(247,253,246,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(247,253,246,.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 55%, transparent 100%);
+  }
+  .marquee{ display:flex; gap:3rem; animation:scroll 22s linear infinite; width:max-content; }
+  @keyframes scroll{ to{ transform:translateX(-50%);} }
+  .float{ animation: float 6s ease-in-out infinite; }
+  .float2{ animation: float 7s ease-in-out infinite reverse; }
+  @keyframes float{ 0%,100%{ transform:translateY(0)} 50%{ transform:translateY(-10px)} }
+  .reveal{ opacity:0; transform:translateY(22px); transition:.8s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in{ opacity:1; transform:none; }
+  .faq-body{ max-height:0; overflow:hidden; transition:max-height .4s ease; }
+  .faq.open .faq-body{ max-height:220px; }
+  .faq.open .faq-icon{ transform:rotate(45deg); }
+  .faq-icon{ transition:.3s; }
+  ::selection{ background:#63E95D; color:#050C04; }
+  .no-scrollbar::-webkit-scrollbar{ display:none; }
+  .no-scrollbar{ scrollbar-width:none; }
+  input:focus{ outline:none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header id="nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="flex items-center justify-between h-[72px]">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-lime flex items-center justify-center font-display font-bold text-ink text-lg">D</span>
+        <span class="display font-bold tracking-[0.18em] text-lg">DAYA</span>
+        <span class="hidden sm:inline text-[10px] tracking-widest text-fog border border-white/15 rounded-full px-2 py-0.5 ml-1">BANKING</span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-8 text-sm text-paper/80">
+        <a href="#features" class="hover:text-paper transition">Features</a>
+        <a href="#cards" class="hover:text-paper transition">Cards</a>
+        <a href="#how" class="hover:text-paper transition">How it works</a>
+        <a href="#pricing" class="hover:text-paper transition">Pricing</a>
+        <a href="#faq" class="hover:text-paper transition">FAQ</a>
+      </nav>
+      <div class="hidden lg:flex items-center gap-3">
+        <a href="#cta" class="text-sm text-paper/80 hover:text-paper px-3 py-2">Sign in</a>
+        <a href="#cta" class="btn-lime text-sm font-semibold rounded-full px-5 py-2.5">Get started →</a>
+      </div>
+      <button id="menuBtn" class="lg:hidden w-10 h-10 rounded-full glass flex items-center justify-center text-xl">☰</button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden mx-4 mb-4 glass-strong rounded-2xl p-5 space-y-3 text-sm">
+    <a href="#features" class="block py-2">Features</a>
+    <a href="#cards" class="block py-2">Cards</a>
+    <a href="#how" class="block py-2">How it works</a>
+    <a href="#pricing" class="block py-2">Pricing</a>
+    <a href="#faq" class="block py-2">FAQ</a>
+    <a href="#cta" class="btn-lime block text-center font-semibold rounded-full py-3 mt-2">Get started</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative pt-[120px] lg:pt-[140px] pb-16 lg:pb-24 overflow-hidden">
+  <div class="absolute inset-0 grid-bg"></div>
+  <div class="glow w-[620px] h-[620px] bg-pine/70 -top-40 -left-40"></div>
+  <div class="glow w-[520px] h-[520px] bg-moss/40 top-20 right-[-120px]"></div>
+  <div class="glow w-[360px] h-[360px] bg-lime/20 bottom-[-80px] left-1/3"></div>
+
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <!-- Copy -->
+      <div class="lg:col-span-6 reveal in">
+        <div class="inline-flex items-center gap-2 glass rounded-full pl-1.5 pr-3 py-1.5 text-xs">
+          <span class="bg-lime text-ink font-bold rounded-full px-2.5 py-1 text-[11px]">NEW</span>
+          <span class="text-paper/80">DAYA Savings Vault is live — earn up to 8.5% APY</span>
+          <span class="text-lime">→</span>
+        </div>
+
+        <h1 class="display font-bold leading-[0.95] tracking-tight mt-6 text-[44px] sm:text-[64px] lg:text-[76px]">
+          Banking that<br/>
+          moves at the<br/>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-mint via-lime to-sage">speed of you.</span>
+        </h1>
+        <p class="text-fog text-base lg:text-lg leading-relaxed mt-6 max-w-xl">
+          Secure, smarter digital banking for everyday life. Manage money, track every expense, grow your savings and access global markets — all from one beautiful app.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 mt-8">
+          <a href="#cta" class="btn-lime font-semibold rounded-full px-7 py-3.5 text-sm inline-flex items-center gap-2">Open free account <span>→</span></a>
+          <a href="#how" class="btn-ghost rounded-full px-7 py-3.5 text-sm inline-flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-[10px]">▶</span> See how it works</a>
+        </div>
+
+        <div class="flex items-center gap-4 mt-8">
+          <div class="flex -space-x-2.5">
+            <img class="w-9 h-9 rounded-full border-2 border-ink object-cover" src="https://i.pravatar.cc/80?img=12" alt="">
+            <img class="w-9 h-9 rounded-full border-2 border-ink object-cover" src="https://i.pravatar.cc/80?img=32" alt="">
+            <img class="w-9 h-9 rounded-full border-2 border-ink object-cover" src="https://i.pravatar.cc/80?img=45" alt="">
+            <img class="w-9 h-9 rounded-full border-2 border-ink object-cover" src="https://i.pravatar.cc/80?img=68" alt="">
+            <span class="w-9 h-9 rounded-full border-2 border-ink bg-pine text-[10px] font-bold flex items-center justify-center">2M+</span>
+          </div>
+          <div class="text-xs leading-tight">
+            <div class="text-amber-300 tracking-wide">★★★★★ <span class="text-paper font-semibold ml-1">4.9/5</span></div>
+            <div class="text-fog mt-0.5">from 48,000+ reviews</div>
+          </div>
+          <div class="hidden sm:flex items-center gap-2 text-xs text-fog ml-2">
+            <span class="w-2 h-2 rounded-full bg-lime animate-pulse"></span> 12,483 online now
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-x-6 gap-y-2 mt-8 text-xs text-fog">
+          <span>✓ No hidden fees</span><span>✓ Bank-grade encryption</span><span>✓ FDIC insured up to $250k</span>
+        </div>
+      </div>
+
+      <!-- Dashboard mockup -->
+      <div class="lg:col-span-6 relative reveal in">
+        <div class="relative max-w-[560px] mx-auto">
+          <!-- main dashboard -->
+          <div class="glass rounded-[28px] p-5 sm:p-6 shadow-2xl relative z-10">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <img src="https://i.pravatar.cc/80?img=5" class="w-10 h-10 rounded-full object-cover" alt="">
+                <div>
+                  <div class="text-xs text-fog">Good morning</div>
+                  <div class="font-semibold text-sm">Adaeze Okafor</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-9 h-9 rounded-full glass flex items-center justify-center text-sm">🔔</span>
+                <span class="w-9 h-9 rounded-full bg-lime text-ink flex items-center justify-center font-bold text-sm">A</span>
+              </div>
+            </div>
+
+            <div class="mt-6 rounded-2xl bg-gradient-to-br from-pine via-[#2a6b2e] to-moss p-5 relative overflow-hidden">
+              <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-lime/20 blur-2xl"></div>
+              <div class="flex justify-between items-start relative">
+                <div>
+                  <div class="text-xs text-paper/70">Total balance</div>
+                  <div class="display text-3xl sm:text-4xl font-bold mt-1">$24,580.42</div>
+                  <div class="text-xs text-mint mt-1">↑ +12.4% this month</div>
+                </div>
+                <span class="text-xs bg-white/15 rounded-full px-2.5 py-1">•••• 4829</span>
+              </div>
+              <div class="flex gap-2 mt-5 relative">
+                <button class="flex-1 bg-lime text-ink text-xs font-bold rounded-full py-2.5">Send money</button>
+                <button class="flex-1 bg-white/15 text-xs font-semibold rounded-full py-2.5">Request</button>
+                <button class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center">＋</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 mt-4">
+              <div class="glass rounded-2xl p-3.5">
+                <div class="text-[11px] text-fog">Income</div>
+                <div class="font-bold text-sm mt-1">$8,240</div>
+                <div class="text-[11px] text-lime">↑ 18%</div>
+              </div>
+              <div class="glass rounded-2xl p-3.5">
+                <div class="text-[11px] text-fog">Expenses</div>
+                <div class="font-bold text-sm mt-1">$3,120</div>
+                <div class="text-[11px] text-rose-300">↓ 6%</div>
+              </div>
+              <div class="glass rounded-2xl p-3.5">
+                <div class="text-[11px] text-fog">Savings</div>
+                <div class="font-bold text-sm mt-1">$12,400</div>
+                <div class="text-[11px] text-lime">8.5% APY</div>
+              </div>
+            </div>
+
+            <div class="mt-4 glass rounded-2xl p-4">
+              <div class="flex justify-between items-center">
+                <span class="text-sm font-semibold">Cash flow</span>
+                <span class="text-xs text-fog">Last 7 days</span>
+              </div>
+              <canvas id="heroChart" height="90" class="w-full mt-3"></canvas>
+            </div>
+
+            <div class="mt-4 space-y-2.5">
+              <div class="flex items-center justify-between glass rounded-xl px-3.5 py-3">
+                <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-lime/15 flex items-center justify-center text-sm">🛒</span><div><div class="text-sm font-medium">Whole Foods</div><div class="text-[11px] text-fog">Today • Card</div></div></div>
+                <span class="text-sm font-semibold">-$84.20</span>
+              </div>
+              <div class="flex items-center justify-between glass rounded-xl px-3.5 py-3">
+                <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-lime/15 flex items-center justify-center text-sm">💼</span><div><div class="text-sm font-medium">Salary — TechCorp</div><div class="text-[11px] text-fog">Yesterday</div></div></div>
+                <span class="text-sm font-semibold text-lime">+$4,200.00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- floating cards -->
+          <div class="float absolute -left-4 sm:-left-10 top-24 z-20 glass-strong rounded-2xl p-4 w-[180px] shadow-xl hidden sm:block">
+            <div class="text-[11px] text-fog">Savings goal</div>
+            <div class="font-bold text-sm mt-1">New MacBook</div>
+            <div class="h-2 bg-white/10 rounded-full mt-3 overflow-hidden"><div class="h-full w-[72%] bg-lime rounded-full"></div></div>
+            <div class="flex justify-between text-[11px] text-fog mt-2"><span>$1,440</span><span class="text-lime font-semibold">72%</span></div>
+          </div>
+          <div class="float2 absolute -right-3 sm:-right-8 bottom-28 z-20 glass-strong rounded-2xl p-4 w-[190px] shadow-xl hidden sm:block">
+            <div class="flex items-center gap-2"><span class="w-8 h-8 rounded-full bg-lime flex items-center justify-center text-ink text-sm">↗</span><div><div class="text-xs font-bold">Transfer sent</div><div class="text-[11px] text-fog">To Chidi • Just now</div></div></div>
+            <div class="font-bold mt-2">$250.00 <span class="text-xs text-lime font-normal">• Instant</span></div>
+          </div>
+          <div class="absolute -bottom-5 left-6 z-20 bg-paper text-ink rounded-2xl px-4 py-3 flex items-center gap-3 shadow-xl">
+            <span class="w-9 h-9 rounded-full bg-ink text-lime flex items-center justify-center">🛡️</span>
+            <div class="leading-tight"><div class="text-xs font-bold">256-bit encrypted</div><div class="text-[11px] text-ink/60">Biometric login enabled</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- stats -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-16 reveal">
+      <div class="glass rounded-2xl p-5 text-center"><div class="display text-2xl lg:text-3xl font-bold"><span class="counter" data-target="2">0</span>M+</div><div class="text-xs text-fog mt-1">Active customers</div></div>
+      <div class="glass rounded-2xl p-5 text-center"><div class="display text-2xl lg:text-3xl font-bold"><span class="counter" data-target="40">0</span>+</div><div class="text-xs text-fog mt-1">Countries supported</div></div>
+      <div class="glass rounded-2xl p-5 text-center"><div class="display text-2xl lg:text-3xl font-bold">$<span class="counter" data-target="4">0</span>B+</div><div class="text-xs text-fog mt-1">Moved securely</div></div>
+      <div class="glass rounded-2xl p-5 text-center"><div class="display text-2xl lg:text-3xl font-bold">4.9<span class="text-lime text-lg">★</span></div><div class="text-xs text-fog mt-1">App Store rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<section class="border-y border-white/10 py-6 overflow-hidden">
+  <div class="marquee text-fog/70 display font-semibold tracking-widest text-sm">
+    <span>TECHCRUNCH ✦</span><span>FORBES ✦</span><span>WIRED ✦</span><span>BLOOMBERG ✦</span><span>FAST COMPANY ✦</span><span>PRODUCT HUNT #1 ✦</span>
+    <span>TECHCRUNCH ✦</span><span>FORBES ✦</span><span>WIRED ✦</span><span>BLOOMBERG ✦</span><span>FAST COMPANY ✦</span><span>PRODUCT HUNT #1 ✦</span>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="relative py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="max-w-2xl reveal">
+      <span class="text-lime text-xs font-bold tracking-[0.2em]">WHY DAYA</span>
+      <h2 class="display text-4xl lg:text-5xl font-bold leading-tight mt-3">Everything money,<br/>beautifully in one place.</h2>
+      <p class="text-fog mt-4">Built for clarity, trust and speed. No clutter, no jargon — just tools that help you get ahead.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
+      <div class="glass card-hover rounded-3xl p-6 reveal">
+        <span class="w-12 h-12 rounded-2xl bg-lime text-ink flex items-center justify-center text-xl">◈</span>
+        <h3 class="font-bold text-lg mt-5">Money Management</h3>
+        <p class="text-sm text-fog leading-relaxed mt-2">Budgets, pots and real-time balances across all your accounts in one dashboard.</p>
+        <a href="#cta" class="text-lime text-sm font-semibold inline-block mt-4">Learn more →</a>
+      </div>
+      <div class="glass card-hover rounded-3xl p-6 reveal">
+        <span class="w-12 h-12 rounded-2xl bg-mint text-ink flex items-center justify-center text-xl">◎</span>
+        <h3 class="font-bold text-lg mt-5">Expense Tracking</h3>
+        <p class="text-sm text-fog leading-relaxed mt-2">Smart categorisation and insights show exactly where your money goes.</p>
+        <a href="#cta" class="text-lime text-sm font-semibold inline-block mt-4">Learn more →</a>
+      </div>
+      <div class="glass card-hover rounded-3xl p-6 reveal">
+        <span class="w-12 h-12 rounded-2xl bg-sage text-ink flex items-center justify-center text-xl">↗</span>
+        <h3 class="font-bold text-lg mt-5">Savings Growth</h3>
+        <p class="text-sm text-fog leading-relaxed mt-2">Automated vaults earning up to 8.5% APY. Set goals, we handle the rest.</p>
+        <a href="#cta" class="text-lime text-sm font-semibold inline-block mt-4">Learn more →</a>
+      </div>
+      <div class="glass card-hover rounded-3xl p-6 reveal">
+        <span class="w-12 h-12 rounded-2xl bg-pine text-mint flex items-center justify-center text-xl">🌍</span>
+        <h3 class="font-bold text-lg mt-5">Multi-Market Access</h3>
+        <p class="text-sm text-fog leading-relaxed mt-2">Hold USD, EUR, GBP and more. Send and spend globally at real rates.</p>
+        <a href="#cta" class="text-lime text-sm font-semibold inline-block mt-4">Learn more →</a>
+      </div>
+    </div>
+
+    <!-- big showcase -->
+    <div class="grid lg:grid-cols-2 gap-10 items-center mt-20 reveal">
+      <div class="relative">
+        <div class="glass rounded-[28px] p-6">
+          <div class="flex justify-between items-center"><span class="font-semibold">Analytics</span><span class="text-xs bg-lime text-ink font-bold rounded-full px-3 py-1">Live</span></div>
+          <canvas id="bigChart" height="220" class="w-full mt-4"></canvas>
+          <div class="grid grid-cols-3 gap-3 mt-4 text-center">
+            <div class="glass rounded-xl py-3"><div class="text-xs text-fog">Revenue</div><div class="font-bold">$48.2k</div></div>
+            <div class="glass rounded-xl py-3"><div class="text-xs text-fog">Growth</div><div class="font-bold text-lime">+32%</div></div>
+            <div class="glass rounded-xl py-3"><div class="text-xs text-fog">Users</div><div class="font-bold">18.4k</div></div>
+          </div>
+        </div>
+        <div class="absolute -bottom-4 -right-2 bg-lime text-ink rounded-2xl px-4 py-3 font-bold text-sm shadow-xl">+128% YoY growth</div>
+      </div>
+      <div>
+        <span class="text-lime text-xs font-bold tracking-[0.2em]">INSIGHTS THAT MATTER</span>
+        <h3 class="display text-3xl lg:text-4xl font-bold mt-3 leading-tight">See your money clearly.<br/>Make decisions confidently.</h3>
+        <ul class="mt-6 space-y-4 text-sm">
+          <li class="flex gap-3"><span class="w-6 h-6 shrink-0 rounded-full bg-lime text-ink flex items-center justify-center text-xs font-bold">✓</span><span><b>Real-time spending insights</b> — know your top categories at a glance.</span></li>
+          <li class="flex gap-3"><span class="w-6 h-6 shrink-0 rounded-full bg-lime text-ink flex items-center justify-center text-xs font-bold">✓</span><span><b>Bill reminders & auto-pay</b> — never miss a due date again.</span></li>
+          <li class="flex gap-3"><span class="w-6 h-6 shrink-0 rounded-full bg-lime text-ink flex items-center justify-center text-xs font-bold">✓</span><span><b>Shared pots</b> — save together with friends, family or teams.</span></li>
+        </ul>
+        <a href="#pricing" class="btn-lime inline-block font-semibold rounded-full px-6 py-3 text-sm mt-8">Explore plans →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARDS -->
+<section id="cards" class="py-20 lg:py-28 bg-gradient-to-b from-transparent via-pine/20 to-transparent border-y border-white/10">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-lime text-xs font-bold tracking-[0.2em]">DAYA CARDS</span>
+      <h2 class="display text-4xl lg:text-5xl font-bold mt-3">Cards that look as good<br/>as they work.</h2>
+      <p class="text-fog mt-4">Virtual, physical and metal. Tap, chip or Apple Pay — anywhere in the world.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mt-12">
+      <div class="card-hover rounded-[28px] p-6 bg-gradient-to-br from-[#0d1f0c] to-pine border border-white/10 reveal">
+        <div class="flex justify-between"><span class="display font-bold tracking-widest">DAYA</span><span class="text-xs bg-white/10 rounded-full px-2.5 py-1">VIRTUAL</span></div>
+        <div class="mt-10 text-2xl tracking-[0.2em] font-mono">•••• 4829</div>
+        <div class="flex justify-between mt-6 text-xs text-fog"><span>ADA EZE OKAFOR</span><span>12/28</span></div>
+        <div class="mt-4 text-sm font-semibold">Classic — Free</div>
+        <p class="text-xs text-fog mt-1">Instant virtual card for online spending.</p>
+      </div>
+      <div class="card-hover rounded-[28px] p-6 bg-gradient-to-br from-lime to-mint text-ink reveal md:-translate-y-4 shadow-2xl">
+        <div class="flex justify-between"><span class="display font-bold tracking-widest">DAYA</span><span class="text-xs bg-ink text-lime rounded-full px-2.5 py-1">POPULAR</span></div>
+        <div class="mt-10 text-2xl tracking-[0.2em] font-mono">•••• 7731</div>
+        <div class="flex justify-between mt-6 text-xs text-ink/60"><span>ADA EZE OKAFOR</span><span>12/28</span></div>
+        <div class="mt-4 text-sm font-bold">Plus — $4.99/mo</div>
+        <p class="text-xs text-ink/70 mt-1">Physical card + 2% cashback + lounge access.</p>
+      </div>
+      <div class="card-hover rounded-[28px] p-6 bg-gradient-to-br from-[#111] to-[#2a2a2a] border border-white/15 reveal">
+        <div class="flex justify-between"><span class="display font-bold tracking-widest text-lime">DAYA</span><span class="text-xs bg-lime text-ink rounded-full px-2.5 py-1 font-bold">METAL</span></div>
+        <div class="mt-10 text-2xl tracking-[0.2em] font-mono">•••• 0099</div>
+        <div class="flex justify-between mt-6 text-xs text-fog"><span>ADA EZE OKAFOR</span><span>12/28</span></div>
+        <div class="mt-4 text-sm font-semibold">Premium — $14.99/mo</div>
+        <p class="text-xs text-fog mt-1">18g metal card, concierge, unlimited FX.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how" class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="max-w-2xl reveal">
+      <span class="text-lime text-xs font-bold tracking-[0.2em]">HOW IT WORKS</span>
+      <h2 class="display text-4xl lg:text-5xl font-bold mt-3">Open your account<br/>in 3 minutes.</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 mt-12">
+      <div class="glass rounded-3xl p-7 reveal"><span class="display text-5xl font-bold text-lime/30">01</span><h3 class="font-bold text-xl mt-4">Download & sign up</h3><p class="text-sm text-fog mt-2 leading-relaxed">Verify your ID in seconds with biometric check. No paperwork, no branches.</p></div>
+      <div class="glass rounded-3xl p-7 reveal"><span class="display text-5xl font-bold text-lime/30">02</span><h3 class="font-bold text-xl mt-4">Fund & get your card</h3><p class="text-sm text-fog mt-2 leading-relaxed">Add money instantly and get a virtual card right away. Physical card ships free.</p></div>
+      <div class="glass rounded-3xl p-7 reveal"><span class="display text-5xl font-bold text-lime/30">03</span><h3 class="font-bold text-xl mt-4">Grow & spend smarter</h3><p class="text-sm text-fog mt-2 leading-relaxed">Set savings goals, track spending and send money globally — all in one app.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="py-20 border-y border-white/10 bg-white/[0.02]">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <h2 class="display text-3xl lg:text-4xl font-bold text-center reveal">Loved by people everywhere</h2>
+    <div class="grid md:grid-cols-3 gap-6 mt-10">
+      <figure class="glass rounded-3xl p-6 reveal"><div class="text-amber-300">★★★★★</div><blockquote class="text-sm leading-relaxed mt-3 text-paper/90">“DAYA replaced my old bank in a week. The app is so clear — I finally know where my money goes.”</blockquote><figcaption class="flex items-center gap-3 mt-5"><img src="https://i.pravatar.cc/80?img=47" class="w-10 h-10 rounded-full" alt=""><div><div class="text-sm font-semibold">Fatima Bello</div><div class="text-xs text-fog">Product Designer, Lagos</div></div></figcaption></figure>
+      <figure class="glass rounded-3xl p-6 reveal"><div class="text-amber-300">★★★★★</div><blockquote class="text-sm leading-relaxed mt-3 text-paper/90">“Sending money to my sister in London used to cost a fortune. With DAYA it’s instant and free.”</blockquote><figcaption class="flex items-center gap-3 mt-5"><img src="https://i.pravatar.cc/80?img=12" class="w-10 h-10 rounded-full" alt=""><div><div class="text-sm font-semibold">Emeka Nwosu</div><div class="text-xs text-fog">Software Engineer</div></div></figcaption></figure>
+      <figure class="glass rounded-3xl p-6 reveal"><div class="text-amber-300">★★★★★</div><blockquote class="text-sm leading-relaxed mt-3 text-paper/90">“The savings vault helped me buy my first car in 8 months. 8.5% APY is real.”</blockquote><figcaption class="flex items-center gap-3 mt-5"><img src="https://i.pravatar.cc/80?img=32" class="w-10 h-10 rounded-full" alt=""><div><div class="text-sm font-semibold">Zainab Yusuf</div><div class="text-xs text-fog">Marketing Lead</div></div></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="text-center max-w-xl mx-auto reveal">
+      <span class="text-lime text-xs font-bold tracking-[0.2em]">PRICING</span>
+      <h2 class="display text-4xl lg:text-5xl font-bold mt-3">Simple, honest pricing.</h2>
+      <p class="text-fog mt-3">Start free. Upgrade when you’re ready. Cancel anytime.</p>
+      <div class="inline-flex glass rounded-full p-1 mt-6 text-sm">
+        <button id="monthlyBtn" class="px-5 py-2 rounded-full bg-lime text-ink font-semibold">Monthly</button>
+        <button id="yearlyBtn" class="px-5 py-2 rounded-full text-fog">Yearly <span class="text-lime text-xs font-bold">-20%</span></button>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 mt-12 items-stretch">
+      <div class="glass rounded-3xl p-7 reveal flex flex-col"><h3 class="font-bold">Starter</h3><div class="display text-4xl font-bold mt-3">$0<span class="text-base text-fog font-normal">/mo</span></div><ul class="text-sm text-fog space-y-2.5 mt-6 flex-1"><li>✓ Virtual card</li><li>✓ Free transfers</li><li>✓ Expense tracking</li><li>✓ 1 currency account</li></ul><a href="#cta" class="btn-ghost text-center rounded-full py-3 text-sm font-semibold mt-8">Start free</a></div>
+      <div class="rounded-3xl p-7 bg-lime text-ink reveal flex flex-col md:-translate-y-3 shadow-2xl"><div class="flex justify-between items-center"><h3 class="font-bold">Plus</h3><span class="bg-ink text-lime text-xs font-bold rounded-full px-3 py-1">MOST POPULAR</span></div><div class="display text-4xl font-bold mt-3">$<span class="price" data-m="4.99" data-y="3.99">4.99</span><span class="text-base font-normal opacity-70">/mo</span></div><ul class="text-sm space-y-2.5 mt-6 flex-1"><li>✓ Physical + virtual cards</li><li>✓ 2% cashback</li><li>✓ Savings vault 8.5% APY</li><li>✓ 5 currency accounts</li><li>✓ Priority support</li></ul><a href="#cta" class="bg-ink text-paper text-center rounded-full py-3 text-sm font-semibold mt-8">Get Plus →</a></div>
+      <div class="glass rounded-3xl p-7 reveal flex flex-col"><h3 class="font-bold">Premium</h3><div class="display text-4xl font-bold mt-3">$<span class="price" data-m="14.99" data-y="11.99">14.99</span><span class="text-base text-fog font-normal">/mo</span></div><ul class="text-sm text-fog space-y-2.5 mt-6 flex-1"><li>✓ Metal card</li><li>✓ Unlimited FX, no fees</li><li>✓ Lounge access</li><li>✓ Dedicated manager</li></ul><a href="#cta" class="btn-ghost text-center rounded-full py-3 text-sm font-semibold mt-8">Go Premium</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-20 border-t border-white/10">
+  <div class="max-w-3xl mx-auto px-5">
+    <h2 class="display text-3xl lg:text-4xl font-bold text-center reveal">Frequently asked questions</h2>
+    <div class="mt-10 space-y-3">
+      <div class="faq glass rounded-2xl reveal"><button class="faq-btn w-full flex justify-between items-center px-6 py-5 text-left font-semibold text-sm">Is DAYA safe? <span class="faq-icon text-lime text-xl">+</span></button><div class="faq-body px-6"><p class="text-sm text-fog pb-5 leading-relaxed">Yes. DAYA uses 256-bit encryption, biometric login and is FDIC insured up to $250,000. Your money is held with partner banks.</p></div></div>
+      <div class="faq glass rounded-2xl reveal"><button class="faq-btn w-full flex justify-between items-center px-6 py-5 text-left font-semibold text-sm">How do I open an account? <span class="faq-icon text-lime text-xl">+</span></button><div class="faq-body px-6"><p class="text-sm text-fog pb-5 leading-relaxed">Download the app, verify your ID in under 3 minutes and get a virtual card instantly. No branch visit needed.</p></div></div>
+      <div class="faq glass rounded-2xl reveal"><button class="faq-btn w-full flex justify-between items-center px-6 py-5 text-left font-semibold text-sm">Can I hold multiple currencies? <span class="faq-icon text-lime text-xl">+</span></button><div class="faq-body px-6"><p class="text-sm text-fog pb-5 leading-relaxed">Absolutely. Hold USD, EUR, GBP, NGN and more with real exchange rates and zero hidden fees on Plus and Premium.</p></div></div>
+      <div class="faq glass rounded-2xl reveal"><button class="faq-btn w-full flex justify-between items-center px-6 py-5 text-left font-semibold text-sm">What does the Savings Vault earn? <span class="faq-icon text-lime text-xl">+</span></button><div class="faq-body px-6"><p class="text-sm text-fog pb-5 leading-relaxed">Up to 8.5% APY, paid monthly. Set a goal and automate round-ups to grow faster.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-pine via-moss to-lime p-8 lg:p-14 text-center reveal">
+      <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-white/20 blur-3xl"></div>
+      <div class="relative">
+        <h2 class="display text-4xl lg:text-5xl font-bold text-ink leading-tight">Your money, your way.<br/>Join 2M+ people on DAYA.</h2>
+        <p class="text-ink/70 mt-4 max-w-lg mx-auto">Open a free account in minutes. No hidden fees, no stress — just banking that works for you.</p>
+        <form id="ctaForm" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto mt-8">
+          <input id="ctaEmail" type="email" required placeholder="Enter your email" class="flex-1 rounded-full px-5 py-3.5 text-sm text-ink placeholder:text-ink/50 bg-white/90" />
+          <button class="bg-ink text-paper font-semibold rounded-full px-7 py-3.5 text-sm hover:scale-[1.02] transition">Get started →</button>
+        </form>
+        <p id="ctaMsg" class="text-ink text-sm font-semibold mt-3 h-5"></p>
+        <div class="flex flex-wrap justify-center gap-3 mt-4">
+          <a href="#" class="bg-ink text-paper rounded-full px-5 py-2.5 text-xs font-semibold">🍎 App Store</a>
+          <a href="#" class="bg-ink text-paper rounded-full px-5 py-2.5 text-xs font-semibold">▶ Google Play</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-white/10 py-12">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid md:grid-cols-5 gap-10 text-sm">
+    <div class="md:col-span-2">
+      <div class="flex items-center gap-2"><span class="w-8 h-8 rounded-lg bg-lime text-ink flex items-center justify-center font-bold">D</span><span class="display font-bold tracking-[0.18em]">DAYA</span></div>
+      <p class="text-fog mt-4 max-w-xs leading-relaxed">Secure, smarter digital banking for modern life. Licensed and regulated.</p>
+      <div class="flex gap-2 mt-5">
+        <a href="#" class="w-9 h-9 rounded-full glass flex items-center justify-center">𝕏</a>
+        <a href="#" class="w-9 h-9 rounded-full glass flex items-center justify-center">in</a>
+        <a href="#" class="w-9 h-9 rounded-full glass flex items-center justify-center">◎</a>
+      </div>
+    </div>
+    <div><h4 class="font-semibold mb-4">Product</h4><ul class="space-y-2.5 text-fog"><li><a href="#features" class="hover:text-paper">Features</a></li><li><a href="#cards" class="hover:text-paper">Cards</a></li><li><a href="#pricing" class="hover:text-paper">Pricing</a></li></ul></div>
+    <div><h4 class="font-semibold mb-4">Company</h4><ul class="space-y-2.5 text-fog"><li><a href="#" class="hover:text-paper">About</a></li><li><a href="#" class="hover:text-paper">Careers</a></li><li><a href="#" class="hover:text-paper">Press</a></li></ul></div>
+    <div><h4 class="font-semibold mb-4">Legal</h4><ul class="space-y-2.5 text-fog"><li><a href="#" class="hover:text-paper">Privacy</a></li><li><a href="#" class="hover:text-paper">Terms</a></li><li><a href="#" class="hover:text-paper">Security</a></li></ul></div>
+  </div>
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-3 text-xs text-fog">
+    <span>© 2026 DAYA Financial, Inc. All rights reserved.</span>
+    <span>Concept recreation inspired by Nexus — Digital Banking Website UI.</span>
+  </div>
+</footer>
+
+<script>
+// nav scroll
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => {
+  if (scrollY > 20) nav.classList.add('glass-strong'); else nav.classList.remove('glass-strong');
+});
+
+// mobile menu
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.onclick = () => mobileMenu.classList.toggle('hidden');
+mobileMenu.querySelectorAll('a').forEach(a => a.onclick = () => mobileMenu.classList.add('hidden'));
+
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// counters
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, target = +el.dataset.target; let n = 0;
+  const t = setInterval(() => { n++; el.textContent = n; if (n >= target) clearInterval(t); }, 40);
+  cio.unobserve(el);
+}), {threshold:.6});
+document.querySelectorAll('.counter').forEach(el => cio.observe(el));
+
+// charts
+function drawChart(id, color, fill) {
+  const c = document.getElementById(id); if (!c) return;
+  const dpr = devicePixelRatio || 1;
+  const w = c.clientWidth, h = c.height;
+  c.width = w * dpr; c.height = h * dpr;
+  const ctx = c.getContext('2d'); ctx.scale(dpr, dpr);
+  const data = [18, 32, 28, 45, 40, 62, 58, 78, 72, 95];
+  const max = Math.max(...data) * 1.15;
+  const stepX = w / (data.length - 1);
+  ctx.beginPath();
+  data.forEach((v, i) => {
+    const x = i * stepX, y = h - (v / max) * (h - 12) - 4;
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.stroke();
+  // fill
+  ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, fill); g.addColorStop(1, 'transparent');
+  ctx.fillStyle = g; ctx.fill();
+  // dots
+  data.forEach((v, i) => {
+    const x = i * stepX, y = h - (v / max) * (h - 12) - 4;
+    ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI*2); ctx.fillStyle = color; ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI*2); ctx.strokeStyle = '#050C04'; ctx.lineWidth = 1.5; ctx.stroke();
+  });
+}
+function drawAll(){ drawChart('heroChart', '#63E95D', 'rgba(99,233,93,.18)'); drawChart('bigChart', '#A1F79E', 'rgba(161,247,158,.15)'); }
+drawAll(); addEventListener('resize', drawAll);
+
+// pricing toggle
+const mBtn = document.getElementById('monthlyBtn'), yBtn = document.getElementById('yearlyBtn');
+function setBilling(yearly){
+  document.querySelectorAll('.price').forEach(p => p.textContent = yearly ? p.dataset.y : p.dataset.m);
+  mBtn.className = yearly ? 'px-5 py-2 rounded-full text-fog' : 'px-5 py-2 rounded-full bg-lime text-ink font-semibold';
+  yBtn.className = yearly ? 'px-5 py-2 rounded-full bg-lime text-ink font-semibold' : 'px-5 py-2 rounded-full text-fog';
+}
+mBtn.onclick = () => setBilling(false);
+yBtn.onclick = () => setBilling(true);
+
+// FAQ
+document.querySelectorAll('.faq-btn').forEach(btn => btn.onclick = () => {
+  const item = btn.parentElement, was = item.classList.contains('open');
+  document.querySelectorAll('.faq').forEach(f => f.classList.remove('open'));
+  if (!was) item.classList.add('open');
+});
+
+// CTA form
+document.getElementById('ctaForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const email = document.getElementById('ctaEmail').value;
+  document.getElementById('ctaMsg').textContent = `Welcome to DAYA, ${email}! Check your inbox to verify. 🎉`;
+  e.target.reset();
+});
+</script>
+</body>
+</html>
